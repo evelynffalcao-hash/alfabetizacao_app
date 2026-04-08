@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alfabetização EJA - Início</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background-color: #f0f4f8; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            min-height: 100vh; 
+            margin: 0; 
+        }
+        .card { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+            text-align: center; 
+            width: 90%; 
+            max-width: 400px; 
+        }
+        h2 { color: #333; font-size: 1.2rem; margin-bottom: 20px; font-weight: normal; }
+        
+        /* Letra cursiva gigante para o aluno identificar */
+        .letra-exibida { 
+            font-family: 'Caveat', cursive; 
+            font-size: 150px; 
+            color: #2980b9; 
+            margin: 20px 0;
+            line-height: 1;
+        }
+        
+        .opcoes { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 15px; 
+            margin-top: 20px; 
+        }
+        
+        /* Botões em Arial, Bastão e Negrito */
+        .botao-letra { 
+            font-family: Arial, sans-serif; 
+            font-size: 50px; 
+            font-weight: bold; 
+            padding: 20px; 
+            border: 3px solid #ddd; 
+            background: #fff; 
+            border-radius: 15px; 
+            cursor: pointer; 
+            transition: 0.2s; 
+        }
+        
+        .correto { background-color: #2ecc71 !important; color: white; border-color: #27ae60; }
+        .errado { background-color: #e74c3c !important; color: white; border-color: #c0392b; }
+        
+        #btn-proxima { 
+            margin-top: 25px; 
+            padding: 15px 30px; 
+            font-size: 20px; 
+            background: #34495e; 
+            color: white; 
+            border: none; 
+            border-radius: 10px; 
+            display: none; 
+            cursor: pointer;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Qual é esta letra?</h2>
+    
+    <div id="letraCursiva" class="letra-exibida">a</div>
+
+    <div class="opcoes" id="painelOpcoes">
+        </div>
+
+    <button id="btn-proxima" onclick="proximaRodada()">ACERTOU! Próxima ➔</button>
+</div>
+
+<script>
+    const alfabeto = [
+        { cursiva: 'a', bastao: 'A' },
+        { cursiva: 'b', bastao: 'B' },
+        { cursiva: 'c', bastao: 'C' },
+        { cursiva: 'd', bastao: 'D' },
+        { cursiva: 'e', bastao: 'E' },
+        { cursiva: 'f', bastao: 'F' },
+        { cursiva: 'g', bastao: 'G' }
+    ];
+    
+    let indiceAtual = 0;
+
+    function carregarRodada() {
+        const item = alfabeto[indiceAtual];
+        document.getElementById('letraCursiva').innerText = item.cursiva;
+        const painel = document.getElementById('painelOpcoes');
+        painel.innerHTML = '';
+        document.getElementById('btn-proxima').style.display = 'none';
+
+        // Gera 4 opções: a correta e 3 aleatórias
+        let escolhas = [item.bastao];
+        while(escolhas.length < 4) {
+            let r = alfabeto[Math.floor(Math.random() * alfabeto.length)].bastao;
+            if(!escolhas.includes(r)) escolhas.push(r);
+        }
+        escolhas.sort(() => Math.random() - 0.5); 
+
+        escolhas.forEach(letra => {
+            const btn = document.createElement('button');
+            btn.className = 'botao-letra';
+            btn.innerText = letra;
+            btn.onclick = () => {
+                if(letra === item.bastao) {
+                    btn.classList.add('correto');
+                    document.getElementById('btn-proxima').style.display = 'block';
+                } else {
+                    btn.classList.add('errado');
+                }
+            };
+            painel.appendChild(btn);
+        });
+    }
+
+    function proximaRodada() {
+        indiceAtual = (indiceAtual + 1) % alfabeto.length;
+        carregarRodada();
+    }
+
+    carregarRodada();
+</script>
+
+</body>
+</html>
